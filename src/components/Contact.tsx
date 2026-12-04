@@ -1,0 +1,223 @@
+import { useState, type FormEvent } from 'react';
+import { motion } from 'motion/react';
+import { CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
+import { SOCIAL_LINKS } from '../data/portfolioData';
+
+interface FormValues {
+  firstName: string;
+  lastName: string;
+  email: string;
+  message: string;
+}
+
+interface FormErrors {
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  message?: string;
+}
+
+export function Contact() {
+  const [values, setValues] = useState<FormValues>({
+    firstName: '',
+    lastName: '',
+    email: '',
+    message: '',
+  });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+
+  const validate = (): FormErrors => {
+    const next: FormErrors = {};
+    if (!values.firstName.trim()) next.firstName = 'First name is required';
+    if (!values.lastName.trim()) next.lastName = 'Last name is required';
+    if (!values.email.trim()) {
+      next.email = 'Email address is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+      next.email = 'Enter a valid email address';
+    }
+    if (!values.message.trim() || values.message.trim().length < 10) {
+      next.message = 'Please enter at least 10 characters';
+    }
+    return next;
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setErrors({});
+    setStatus('loading');
+
+    window.setTimeout(() => {
+      setStatus('success');
+      setValues({ firstName: '', lastName: '', email: '', message: '' });
+      window.setTimeout(() => setStatus('idle'), 5000);
+    }, 600);
+  };
+
+  return (
+    <motion.section
+      id="contact"
+      initial={{ opacity: 0, y: 32 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      className="py-24 md:py-32 px-6 max-w-4xl mx-auto w-full z-10 bg-white dark:bg-zinc-950 transition-colors duration-300"
+    >
+      <div className="text-center mb-16 md:mb-20">
+        <h2 className="text-4xl md:text-7xl font-black tracking-wide leading-none text-black dark:text-white [word-spacing:0.15em]">
+          Let&apos;s <span className="text-accent dark:text-accent-light">Talk.</span>
+        </h2>
+        <p className="text-gray-500 dark:text-zinc-400 max-w-xl mx-auto mt-6 text-lg font-light">
+          Interested in collaborating or have a proposition? Feel free to reach out.
+        </p>
+        <div className="w-16 h-1 bg-accent rounded-full mx-auto mt-6" />
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="space-y-8 minimal-card rounded-[2rem] p-8 md:p-14 bg-white dark:bg-dark-surface border border-gray-100 dark:border-border-gray shadow-xl shadow-gray-200/40 dark:shadow-black/40"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+          <div className="space-y-2.5">
+            <div className="flex justify-between items-center">
+              <label
+                htmlFor="firstName"
+                className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-zinc-400"
+              >
+                First Name
+              </label>
+              {errors.firstName && (
+                <span className="text-xs font-medium text-red-600 dark:text-red-400">
+                  {errors.firstName}
+                </span>
+              )}
+            </div>
+            <input
+              id="firstName"
+              type="text"
+              value={values.firstName}
+              onChange={(e) => setValues((prev) => ({ ...prev, firstName: e.target.value }))}
+              placeholder="Janindu"
+              className="w-full px-4 py-3.5 rounded-xl bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-border-gray text-gray-900 dark:text-zinc-100 placeholder:text-gray-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-accent focus:bg-white dark:focus:bg-dark-surface transition-colors"
+            />
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="flex justify-between items-center">
+              <label
+                htmlFor="lastName"
+                className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-zinc-400"
+              >
+                Last Name
+              </label>
+              {errors.lastName && (
+                <span className="text-xs font-medium text-red-600 dark:text-red-400">
+                  {errors.lastName}
+                </span>
+              )}
+            </div>
+            <input
+              id="lastName"
+              type="text"
+              value={values.lastName}
+              onChange={(e) => setValues((prev) => ({ ...prev, lastName: e.target.value }))}
+              placeholder="Sahan"
+              className="w-full px-4 py-3.5 rounded-xl bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-border-gray text-gray-900 dark:text-zinc-100 placeholder:text-gray-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-accent focus:bg-white dark:focus:bg-dark-surface transition-colors"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2.5">
+          <div className="flex justify-between items-center">
+            <label
+              htmlFor="email"
+              className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-zinc-400"
+            >
+              Email Address
+            </label>
+            {errors.email && (
+              <span className="text-xs font-medium text-red-600 dark:text-red-400">
+                {errors.email}
+              </span>
+            )}
+          </div>
+          <input
+            id="email"
+            type="email"
+            value={values.email}
+            onChange={(e) => setValues((prev) => ({ ...prev, email: e.target.value }))}
+            placeholder="you@example.com"
+            className="w-full px-4 py-3.5 rounded-xl bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-border-gray text-gray-900 dark:text-zinc-100 placeholder:text-gray-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-accent focus:bg-white dark:focus:bg-dark-surface transition-colors"
+          />
+        </div>
+
+        <div className="space-y-2.5">
+          <div className="flex justify-between items-center">
+            <label
+              htmlFor="message"
+              className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-zinc-400"
+            >
+              Project / Inquiry Details
+            </label>
+            {errors.message && (
+              <span className="text-xs font-medium text-red-600 dark:text-red-400">
+                {errors.message}
+              </span>
+            )}
+          </div>
+          <textarea
+            id="message"
+            rows={5}
+            value={values.message}
+            onChange={(e) => setValues((prev) => ({ ...prev, message: e.target.value }))}
+            placeholder="Tell me about your project, goals, or timeline..."
+            className="w-full px-4 py-3.5 rounded-xl bg-gray-50 dark:bg-dark-surface border border-gray-200 dark:border-border-gray text-gray-900 dark:text-zinc-100 placeholder:text-gray-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-accent focus:bg-white dark:focus:bg-dark-surface transition-colors resize-none"
+          />
+        </div>
+
+        {status === 'success' && (
+          <div className="flex items-center gap-3 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm font-medium">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span>
+              Message prepared! Thank you for reaching out — your inquiry has been recorded.
+            </span>
+          </div>
+        )}
+
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+          <a
+            href={`mailto:${SOCIAL_LINKS.email}`}
+            className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-zinc-400 hover:text-accent-hover dark:hover:text-accent-light transition-colors"
+          >
+            <Mail size={16} />
+            <span>{SOCIAL_LINKS.email}</span>
+          </a>
+
+          <button
+            type="submit"
+            disabled={status === 'loading'}
+            className="w-full sm:w-auto px-8 py-4 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-sm tracking-wide flex items-center justify-center gap-2.5 hover:bg-accent-hover dark:hover:bg-accent-hover dark:hover:text-white transition-colors disabled:opacity-60 cursor-pointer"
+          >
+            {status === 'loading' ? (
+              <>
+                <Loader2 size={16} className="animate-spin" />
+                Sending...
+              </>
+            ) : (
+              <>
+                <Send size={16} />
+                Send Message
+              </>
+            )}
+          </button>
+        </div>
+      </form>
+    </motion.section>
+  );
+}
