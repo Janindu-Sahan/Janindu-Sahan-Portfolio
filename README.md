@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Personal Portfolio
 
 A responsive single-page portfolio built with React, TypeScript, and Vite. It showcases profile information, skills, services, projects, experience, education, and contact details, with animated transitions and light/dark themes.
