@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 const NAV_LINKS = [
@@ -63,9 +63,9 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
             onClick={onToggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="w-10 h-10 rounded-full border border-gray-200 dark:border-border-gray bg-white/90 dark:bg-dark-surface flex items-center justify-center text-base leading-none hover:border-accent-hover dark:hover:border-accent-light transition-colors cursor-pointer shrink-0 shadow-xs"
+            className="w-10 h-10 rounded-full border border-gray-200 dark:border-border-gray bg-white/90 dark:bg-dark-surface flex items-center justify-center text-gray-700 dark:text-zinc-200 hover:border-accent-hover dark:hover:border-accent-light transition-colors cursor-pointer shrink-0 shadow-xs"
           >
-            <span aria-hidden="true">{isDark ? '☀️' : '🌙'}</span>
+            {isDark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
 
           <a

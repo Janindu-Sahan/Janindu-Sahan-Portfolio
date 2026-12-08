@@ -46,14 +46,11 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 
 ```text
 .
-├── Images/                     # Saved source image files; not loaded directly by the app
-├── aistudio-images/             # Backup copies of the four AI Studio temporary images
 ├── dist/                        # Generated production output (after npm run build)
 ├── node_modules/                # Installed dependencies (after npm install)
-├── public/
-│   └── assets/aistudio/         # Public images served as-is; includes the active hero portrait
+├── public/                      # Static files served as-is by Vite
 ├── src/
-│   ├── assets/images/           # Portfolio and project images used by the app
+│   ├── assets/Images/           # Portfolio, project, and profile images used by the app
 │   ├── components/              # Page sections and reusable UI components
 │   ├── data/
 │   │   └── portfolioData.ts     # Portfolio content, FAQ responses, image paths, and social links
@@ -82,7 +79,7 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 - `KishuChat.tsx` — local FAQ chat widget.
 - `CursorFollower.tsx` — soft, trailing brand-color cursor glow for fine-pointer devices.
 
-The hidden `.aistudio/` working-artifact folder was removed after its temporary images were saved into `aistudio-images/`. The `Images/` and `aistudio-images/` folders are archival/source copies; the website serves assets from `public/` and uses application images from `src/assets/`.
+Application images are stored in `src/assets/Images/` and imported by `portfolioData.ts`, so Vite bundles the referenced images with the app.
 
 ## Getting started
 

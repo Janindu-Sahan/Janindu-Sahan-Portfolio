@@ -1,9 +1,11 @@
-import eduversePortrait from '../../Images/eduverse-portrait.png';
-import mavanEditzThumbnail from '../../Images/mavan-editz-thumbnail-4k.png';
-import posInventorySystemThumbnail from '../../Images/POS and Inventory Management System.png';
-import mosBurgerThumbnail from '../../Images/MOS Burgers thumbnail.png';
-import sarasaviEnterpriseThumbnail from '../../Images/Sarasavi Sales Point POS Solution (1).png';
-import sportComplexBookingThumbnail from '../../Images/Sport Complex Booking System Promo.png';
+import eduversePortrait from '../assets/Images/eduverse-portrait.png';
+import mavanEditzThumbnail from '../assets/Images/mavan-editz-thumbnail-4k.png';
+import posInventorySystemThumbnail from '../assets/Images/POS and Inventory Management System.png';
+import mosBurgerThumbnail from '../assets/Images/MOS Burgers thumbnail.png';
+import sarasaviEnterpriseThumbnail from '../assets/Images/Sarasavi Sales Point POS Solution (1).png';
+import sportComplexBookingThumbnail from '../assets/Images/Sport Complex Booking System Promo.png';
+import heroPortrait from '../assets/Images/a_clean_cutout_portrait_on_a_transparent_backgroun_40d1f2f0.png';
+import botAvatar from '../assets/Images/janindu_bot_avatar_1796237674928.jpg';
 
 export interface SkillCategory {
   category: string;
@@ -50,8 +52,8 @@ export interface EducationItem {
   gpaMax?: string;
 }
 
-export const HERO_PORTRAIT_URL = '/assets/aistudio/a_clean_cutout_portrait_on_a_transparent_backgroun_40d1f2f0.png';
-export const BOT_AVATAR_URL = '/src/assets/images/kishu_bot_avatar_1796237674928.jpg';
+export const HERO_PORTRAIT_URL = heroPortrait;
+export const BOT_AVATAR_URL = botAvatar;
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
