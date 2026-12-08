@@ -71,7 +71,7 @@ export function FloatingDock() {
         </a>
       ))}
 
-      <div className="w-10 h-[1px] bg-gray-200 dark:bg-border-gray my-0.5" />
+      <div className="w-10 h-px bg-gray-200 dark:bg-border-gray my-0.5" />
 
       <a
         href={cvUrl}
