@@ -51,7 +51,7 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 ├── node_modules/                # Installed dependencies (after npm install)
 ├── public/                      # Static files served as-is by Vite
 ├── src/
-│   ├── assets/Images/           # Portfolio, project, and profile images used by the app
+│   ├── assets/images/           # Portfolio, project, and profile images used by the app
 │   ├── components/              # Page sections and reusable UI components
 │   ├── data/
 │   │   └── portfolioData.ts     # Portfolio content, FAQ responses, image paths, and social links
@@ -80,7 +80,7 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 - `KishuChat.tsx` — local FAQ chat widget.
 - `CursorFollower.tsx` — soft, trailing brand-color cursor glow for fine-pointer devices.
 
-Application images are stored in `src/assets/Images/` and imported by `portfolioData.ts`, so Vite bundles the referenced images with the app.
+Application images are stored in `src/assets/images/` and imported by `portfolioData.ts`, so Vite bundles the referenced images with the app.
 
 ## Getting started
 

@@ -1,11 +1,11 @@
-import eduversePortrait from '../assets/Images/eduverse-portrait.png';
-import mavanEditzThumbnail from '../assets/Images/mavan-editz-thumbnail-4k.png';
-import posInventorySystemThumbnail from '../assets/Images/POS and Inventory Management System.png';
-import mosBurgerThumbnail from '../assets/Images/MOS Burgers thumbnail.png';
-import sarasaviEnterpriseThumbnail from '../assets/Images/Sarasavi Sales Point POS Solution (1).png';
-import sportComplexBookingThumbnail from '../assets/Images/Sport Complex Booking System Promo.png';
-import heroPortrait from '../assets/Images/a_clean_cutout_portrait_on_a_transparent_backgroun_40d1f2f0.png';
-import botAvatar from '../assets/Images/janindu_bot_avatar_1796237674928.jpg';
+import eduversePortrait from '../assets/images/eduverse-portrait.png';
+import mavanEditzThumbnail from '../assets/images/mavan-editz-thumbnail-4k.png';
+import posInventorySystemThumbnail from '../assets/images/POS and Inventory Management System.png';
+import mosBurgerThumbnail from '../assets/images/MOS Burgers thumbnail.png';
+import sarasaviEnterpriseThumbnail from '../assets/images/Sarasavi Sales Point POS Solution (1).png';
+import sportComplexBookingThumbnail from '../assets/images/Sport Complex Booking System Promo.png';
+import heroPortrait from '../assets/images/a_clean_cutout_portrait_on_a_transparent_backgroun_40d1f2f0.png';
+import botAvatar from '../assets/images/janindu_bot_avatar_1796237674928.jpg';
 
 export interface SkillCategory {
   category: string;
