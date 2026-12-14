@@ -113,7 +113,3 @@ The current frontend does not require `GEMINI_API_KEY` or `APP_URL` to run. `.en
 ## Build output
 
 `npm run build` generates `dist/`. This folder and `node_modules/` are generated locally and are excluded from version control; do not edit build output directly.
-=======
-# Janindu-Sahan-Portfolio
-Janindu Sahan Portfolio
->>>>>>> dc36415ba65dbdb808b6cd7d95eda9f5766317d6
