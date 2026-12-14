@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'motion/react';
-import { CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2, Mail, Send } from 'lucide-react';
 import { SOCIAL_LINKS } from '../data/portfolioData';
 
 interface FormValues {
@@ -9,6 +9,13 @@ interface FormValues {
   email: string;
   message: string;
 }
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+// Web3Forms access keys are designed to be public, so this can ship in the client bundle.
+// VITE_WEB3FORMS_ACCESS_KEY overrides the default key (which delivers to Janindu's inbox).
+const DEFAULT_WEB3FORMS_ACCESS_KEY = 'f6fc9407-460d-46e8-a1e5-1d12c4b0ae6f';
+const WEB3FORMS_ACCESS_KEY =
+  (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) || DEFAULT_WEB3FORMS_ACCESS_KEY;
 
 interface FormErrors {
   firstName?: string;
@@ -25,7 +32,9 @@ export function Contact() {
     message: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [submitError, setSubmitError] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
@@ -42,7 +51,7 @@ export function Contact() {
     return next;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -50,13 +59,48 @@ export function Contact() {
       return;
     }
     setErrors({});
-    setStatus('loading');
+    setSubmitError('');
 
-    window.setTimeout(() => {
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setStatus('error');
+      setSubmitError('The contact form is not set up yet. Please email me directly instead.');
+      return;
+    }
+
+    setStatus('loading');
+    const name = `${values.firstName.trim()} ${values.lastName.trim()}`;
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New portfolio message from ${name}`,
+          from_name: 'Janindu Sahan Portfolio',
+          name,
+          email: values.email.trim(),
+          replyto: values.email.trim(),
+          message: values.message.trim(),
+          botcheck,
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || `Request failed with status ${response.status}`);
+      }
+
       setStatus('success');
       setValues({ firstName: '', lastName: '', email: '', message: '' });
-      window.setTimeout(() => setStatus('idle'), 5000);
-    }, 600);
+      window.setTimeout(() => setStatus('idle'), 6000);
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      setStatus('error');
+      setSubmitError('Sorry, your message could not be sent. Please try again or email me directly.');
+    }
   };
 
   return (
@@ -181,11 +225,39 @@ export function Contact() {
           />
         </div>
 
+        <input
+          type="checkbox"
+          name="botcheck"
+          checked={botcheck}
+          onChange={(e) => setBotcheck(e.target.checked)}
+          className="hidden"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+        />
+
         {status === 'success' && (
-          <div className="flex items-center gap-3 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm font-medium">
+          <div
+            role="status"
+            className="flex items-center gap-3 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm font-medium">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>
-              Message prepared! Thank you for reaching out — your inquiry has been recorded.
+              Message sent! Thanks for reaching out. I&apos;ll get back to you soon.
+            </span>
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div
+            role="alert"
+            className="flex items-center gap-3 p-4 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-200 text-sm font-medium"
+          >
+            <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" />
+            <span>
+              {submitError}{' '}
+              <a href={`mailto:${SOCIAL_LINKS.email}`} className="underline">
+                {SOCIAL_LINKS.email}
+              </a>
             </span>
           </div>
         )}
