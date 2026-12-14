@@ -1,11 +1,11 @@
-import eduversePortrait from '../assets/images/eduverse-portrait.png';
-import mavanEditzThumbnail from '../assets/images/mavan-editz-thumbnail-4k.png';
-import posInventorySystemThumbnail from '../assets/images/POS and Inventory Management System.png';
-import mosBurgerThumbnail from '../assets/images/MOS Burgers thumbnail.png';
-import sarasaviEnterpriseThumbnail from '../assets/images/Sarasavi Sales Point POS Solution (1).png';
-import sportComplexBookingThumbnail from '../assets/images/Sport Complex Booking System Promo.png';
-import heroPortrait from '../assets/images/a_clean_cutout_portrait_on_a_transparent_backgroun_40d1f2f0.png';
-import botAvatar from '../assets/images/janindu_bot_avatar_1796237674928.jpg';
+import eduversePortrait from '../assets/images/eduverse.webp';
+import mavanEditzThumbnail from '../assets/images/mavan-editz.webp';
+import posInventorySystemThumbnail from '../assets/images/pos-inventory-system.webp';
+import mosBurgerThumbnail from '../assets/images/mos-burgers.webp';
+import sarasaviEnterpriseThumbnail from '../assets/images/sarasavi-pos.webp';
+import sportComplexBookingThumbnail from '../assets/images/sport-complex-booking.webp';
+import heroPortrait from '../assets/images/hero-portrait.webp';
+import botAvatar from '../assets/images/bot-avatar.webp';
 
 export interface SkillCategory {
   category: string;
@@ -158,7 +158,7 @@ export const PROJECTS: ProjectItem[] = [
       'RBAC',
     ],
     image: eduversePortrait,
-    githubUrl: 'https://github.com/Wethmal',
+    githubUrl: 'https://github.com/Janindu-Sahan',
     year: '2026',
     role: 'Full-Stack Developer',
   },
@@ -297,7 +297,7 @@ export const JANINDU_FAQ: Record<string, string> = {
   experience:
     'Working as a Software Developer at KWINGS MEDIA (August 2026–Present), following freelance full-stack development from 2025 to August 2026.',
   contact:
-    'You can reach Janindu directly via the contact form below, on LinkedIn (kisandu-wethmal-9ba67633b), GitHub (@Wethmal), or WhatsApp (+94 76 993 0678).',
+    'You can reach Janindu directly via the contact form below, on LinkedIn (janindu-sahan-9518b436a), GitHub (@Janindu-Sahan), or WhatsApp (+94 71 717 0356).',
   default:
     "Thanks for your message! I'm Janindu AI, a quick-info assistant for Janindu Sahan's portfolio. Ask me about Janindu, his assistance, skills, education, experience, or contact info!",
 };
