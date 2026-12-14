@@ -81,7 +81,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative py-24 md:py-36 px-6 max-w-6xl mx-auto w-full z-10 bg-white dark:bg-zinc-950 transition-colors duration-300"
+      className="xmas-see-through relative py-24 md:py-36 px-6 max-w-6xl mx-auto w-full z-10 bg-white dark:bg-zinc-950 transition-colors duration-300"
     >
       <motion.div
         initial={{ opacity: 0, y: 28 }}

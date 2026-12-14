@@ -44,7 +44,7 @@ export function Skills() {
     <section
       ref={sectionRef}
       id="skills"
-      className="relative w-full overflow-x-clip border-y border-gray-200 bg-zinc-50 px-4 py-20 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#09090B] sm:px-6 md:py-24"
+      className="xmas-tinted relative w-full overflow-x-clip border-y border-gray-200 bg-zinc-50 px-4 py-20 transition-colors duration-300 dark:border-white/[0.06] dark:bg-[#09090B] sm:px-6 md:py-24"
     >
       <div className="mx-auto w-full max-w-6xl">
         <header data-gsap-reveal className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">

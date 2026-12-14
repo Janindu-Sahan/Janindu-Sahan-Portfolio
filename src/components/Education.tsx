@@ -6,7 +6,7 @@ export function Education() {
   return (
     <section
       id="education"
-      className="relative w-full py-24 md:py-32 px-6 overflow-x-clip flex justify-center bg-gray-50 dark:bg-dark-surface/50 border-t border-gray-100 dark:border-border-gray/80 transition-colors duration-300"
+      className="xmas-tinted relative w-full py-24 md:py-32 px-6 overflow-x-clip flex justify-center bg-gray-50 dark:bg-dark-surface/50 border-t border-gray-100 dark:border-border-gray/80 transition-colors duration-300"
     >
       <div className="max-w-5xl w-full mx-auto relative z-10">
         <div data-gsap-reveal className="text-center mb-16 md:mb-24">

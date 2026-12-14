@@ -111,3 +111,58 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Christmas mode: let the snow layer behind the content show through section backgrounds */
+.christmas .xmas-see-through {
+  background-color: transparent;
+}
+
+.christmas .xmas-tinted {
+  background-color: rgb(128 128 128 / 0.05);
+}
+
+/* Flies across for the first 70% of each loop, then waits off screen */
+.santa-flight {
+  animation: santa-fly 20s linear 2s infinite backwards;
+}
+
+.santa-wave {
+  animation: santa-wave 2.4s ease-in-out infinite alternate;
+}
+
+.santa-paused * {
+  animation-play-state: paused !important;
+}
+
+@keyframes santa-fly {
+  0% {
+    transform: translateX(-100%);
+  }
+  70%,
+  100% {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes santa-wave {
+  from {
+    transform: translateY(-14px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(14px) rotate(3deg);
+  }
+}
+
+.santa-sparkle {
+  animation: santa-twinkle 1.6s ease-in-out infinite;
+}
+
+@keyframes santa-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
