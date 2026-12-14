@@ -12,7 +12,10 @@ interface FormValues {
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 // Web3Forms access keys are designed to be public, so this can ship in the client bundle.
-const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
+// VITE_WEB3FORMS_ACCESS_KEY overrides the default key (which delivers to Janindu's inbox).
+const DEFAULT_WEB3FORMS_ACCESS_KEY = 'f6fc9407-460d-46e8-a1e5-1d12c4b0ae6f';
+const WEB3FORMS_ACCESS_KEY =
+  (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) || DEFAULT_WEB3FORMS_ACCESS_KEY;
 
 interface FormErrors {
   firstName?: string;

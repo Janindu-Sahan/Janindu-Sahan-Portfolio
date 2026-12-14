@@ -110,7 +110,7 @@ npm run preview # Preview the production build locally
 
 The current frontend does not require `GEMINI_API_KEY` or `APP_URL` to run. `.env.example` and some dependencies are part of the AI Studio scaffold, but the current source code does not make Gemini API calls or run an Express backend. The chat responses are stored in `src/data/portfolioData.ts`.
 
-The contact form needs `VITE_WEB3FORMS_ACCESS_KEY`. Create a free access key at [web3forms.com](https://web3forms.com) with the email address that should receive messages, put it in `.env.local` for local development, and add it to the Vercel project's environment variables for deployments. Without it, the form shows an error that points visitors to the email link.
+The contact form sends through Web3Forms using a default public access key in `Contact.tsx`, which delivers to Janindu's inbox. To send to a different inbox, create a key at [web3forms.com](https://web3forms.com) and set `VITE_WEB3FORMS_ACCESS_KEY` in `.env.local` or in the Vercel project's environment variables.
 
 ## Build output
 
