@@ -19,7 +19,7 @@ export function Hero() {
 
   return (
     <section ref={containerRef} id="hero" className="relative w-full h-[160dvh]">
-      <div className="sticky top-0 h-[100dvh] w-full flex flex-col justify-center items-center overflow-hidden bg-white dark:bg-zinc-950 transition-colors duration-300 pb-10 sm:pb-0">
+      <div className="xmas-see-through sticky top-0 h-[100dvh] w-full flex flex-col justify-center items-center overflow-hidden bg-white dark:bg-zinc-950 transition-colors duration-300 pb-10 sm:pb-0">
         <div className="absolute -top-[10%] -left-[10%] w-[500px] h-[500px] rounded-full border border-accent/10 dark:border-accent-light/15 pointer-events-none opacity-60" />
         <div className="absolute -bottom-[20%] -right-[10%] w-[800px] h-[800px] rounded-full border border-accent/10 dark:border-accent-light/15 pointer-events-none opacity-60" />
         <div

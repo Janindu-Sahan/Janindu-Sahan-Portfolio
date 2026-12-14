@@ -110,7 +110,7 @@ export function Contact() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="py-24 md:py-32 px-6 max-w-4xl mx-auto w-full z-10 bg-white dark:bg-zinc-950 transition-colors duration-300"
+      className="xmas-see-through py-24 md:py-32 px-6 max-w-4xl mx-auto w-full z-10 bg-white dark:bg-zinc-950 transition-colors duration-300"
     >
       <div className="text-center mb-16 md:mb-20">
         <h2 className="text-4xl md:text-7xl font-black tracking-wide leading-none text-black dark:text-white [word-spacing:0.15em]">

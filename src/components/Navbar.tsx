@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Menu, Moon, Snowflake, Sun, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 const NAV_LINKS = [
@@ -14,9 +14,12 @@ const NAV_LINKS = [
 interface NavbarProps {
   isDark: boolean;
   onToggleTheme: () => void;
+  christmasOn: boolean;
+  /** Omitted when the visitor prefers reduced motion, which hides the button */
+  onToggleChristmas?: () => void;
 }
 
-export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
+export function Navbar({ isDark, onToggleTheme, christmasOn, onToggleChristmas }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -57,7 +60,24 @@ export function Navbar({ isDark, onToggleTheme }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {onToggleChristmas && (
+            <button
+              type="button"
+              onClick={onToggleChristmas}
+              aria-label="Christmas mode"
+              aria-pressed={christmasOn}
+              title={christmasOn ? 'Turn off Christmas mode' : 'Turn on Christmas mode'}
+              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-xs ${
+                christmasOn
+                  ? 'border-accent bg-accent text-white hover:bg-accent-hover'
+                  : 'border-gray-200 dark:border-border-gray bg-white/90 dark:bg-dark-surface text-gray-700 dark:text-zinc-200 hover:border-accent-hover dark:hover:border-accent-light'
+              }`}
+            >
+              <Snowflake size={18} aria-hidden="true" />
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onToggleTheme}

@@ -12,6 +12,8 @@ import { Contact } from './components/Contact';
 import { FloatingDock } from './components/FloatingDock';
 import { KishuChat } from './components/KishuChat';
 import { CursorFollower } from './components/CursorFollower';
+import { ChristmasEffects } from './components/ChristmasEffects';
+import { useChristmasMode } from './hooks/useChristmasMode';
 import { SOCIAL_LINKS } from './data/portfolioData';
 
 export default function App() {
@@ -23,6 +25,8 @@ export default function App() {
       return false;
     }
   });
+
+  const christmas = useChristmasMode();
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
@@ -120,7 +124,14 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="relative w-full min-h-screen bg-white dark:bg-zinc-950 text-gray-900 dark:text-zinc-100 overflow-x-clip transition-colors duration-300">
-        <Navbar isDark={isDark} onToggleTheme={() => setIsDark((prev) => !prev)} />
+        {christmas.active && <ChristmasEffects isDark={isDark} />}
+
+        <Navbar
+          isDark={isDark}
+          onToggleTheme={() => setIsDark((prev) => !prev)}
+          christmasOn={christmas.enabled}
+          onToggleChristmas={christmas.available ? christmas.toggle : undefined}
+        />
 
         <main className="relative z-10 flex flex-col items-center w-full">
           <Hero />
@@ -135,7 +146,7 @@ export default function App() {
           <Experience />
           <Education />
 
-          <div className="w-full relative border-t border-gray-100 dark:border-border-gray/80 bg-white dark:bg-zinc-950 transition-colors duration-300">
+          <div className="xmas-see-through w-full relative border-t border-gray-100 dark:border-border-gray/80 bg-white dark:bg-zinc-950 transition-colors duration-300">
             <Contact />
           </div>
         </main>
@@ -144,7 +155,7 @@ export default function App() {
         <KishuChat />
         <CursorFollower />
 
-        <footer className="relative z-10 py-12 px-6 flex flex-col items-center gap-4 border-t border-gray-200 dark:border-border-gray bg-white dark:bg-zinc-950 transition-colors duration-300">
+        <footer className="xmas-see-through relative z-10 py-12 px-6 flex flex-col items-center gap-4 border-t border-gray-200 dark:border-border-gray bg-white dark:bg-zinc-950 transition-colors duration-300">
           <div className="flex flex-wrap justify-center gap-6 text-xs font-semibold uppercase tracking-widest text-gray-500 dark:text-zinc-400">
             <a
               href={SOCIAL_LINKS.github}
