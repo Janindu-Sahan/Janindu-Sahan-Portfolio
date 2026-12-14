@@ -19,7 +19,7 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 - **TypeScript and TSX** — application logic, data, and React components.
 - **CSS** — global styles and Tailwind CSS utility classes.
 - **HTML** — the Vite page template in `index.html`.
-- **JSON** — npm, TypeScript, and AI Studio project configuration.
+- **JSON** — npm and TypeScript configuration.
 - **React 19** — component-based user interface.
 - **Vite 8** — development server and production build.
 - **Tailwind CSS 4** — styling, integrated through its Vite plugin.
@@ -49,7 +49,8 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 .
 ├── dist/                        # Generated production output (after npm run build)
 ├── node_modules/                # Installed dependencies (after npm install)
-├── public/                      # Static files served as-is by Vite
+├── .github/workflows/ci.yml     # GitHub Actions: type check and build on every push and PR
+├── public/                      # Static files served as-is by Vite (og-image.jpg link preview)
 ├── src/
 │   ├── assets/images/           # Portfolio, project, and profile images used by the app
 │   ├── components/              # Page sections and reusable UI components
@@ -58,10 +59,8 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 │   ├── App.tsx                  # Page composition and theme state
 │   ├── index.css                # Global styles and Tailwind import
 │   └── main.tsx                 # React application entry point
-├── .env.example                 # AI Studio environment-variable example/template
 ├── .gitignore                   # Files excluded from version control
 ├── index.html                   # HTML template, page metadata, and font loading
-├── metadata.json                # AI Studio app metadata
 ├── package.json                 # Dependencies and npm scripts
 ├── package-lock.json            # Locked dependency versions
 ├── tsconfig.json                # TypeScript compiler settings
@@ -108,9 +107,13 @@ npm run preview # Preview the production build locally
 
 ## Environment variables and integrations
 
-The current frontend does not require `GEMINI_API_KEY` or `APP_URL` to run. `.env.example` and some dependencies are part of the AI Studio scaffold, but the current source code does not make Gemini API calls or run an Express backend. The chat responses are stored in `src/data/portfolioData.ts`.
+The site needs no environment variables to run. The Kishu chat answers from local FAQ data in `src/data/portfolioData.ts` and does not call an AI service.
 
-The contact form sends through Web3Forms using a default public access key in `Contact.tsx`, which delivers to Janindu's inbox. To send to a different inbox, create a key at [web3forms.com](https://web3forms.com) and set `VITE_WEB3FORMS_ACCESS_KEY` in `.env.local` or in the Vercel project's environment variables.
+The contact form sends through Web3Forms using a default public access key in `Contact.tsx`, which delivers to Janindu's inbox. To send to a different inbox, create a key at [web3forms.com](https://web3forms.com) and set `VITE_WEB3FORMS_ACCESS_KEY=<your key>` in `.env.local` or in the Vercel project's environment variables.
+
+## Deployment
+
+Vercel deploys `main` to https://janindu-sahan-portfolio.vercel.app and creates a preview for each pull request. GitHub Actions runs `npm run lint` and `npm run build` on every push to `main` and every pull request.
 
 ## Build output
 
