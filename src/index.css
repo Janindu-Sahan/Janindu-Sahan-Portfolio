@@ -152,3 +152,17 @@
     transform: translateY(14px) rotate(3deg);
   }
 }
+
+.santa-sparkle {
+  animation: santa-twinkle 1.6s ease-in-out infinite;
+}
+
+@keyframes santa-twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
