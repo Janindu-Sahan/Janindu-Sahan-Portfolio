@@ -12,7 +12,7 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 - Lenis smooth scrolling for wheel input and in-page anchor links, disabled for reduced-motion preferences.
 - A soft `#5E071C` and violet cursor glow with a smooth trailing effect; the native cursor remains visible, and the glow is disabled for touch and reduced-motion preferences.
 - A Kishu AI chat widget that answers using local FAQ data and simple keyword matching. It does not currently call Gemini or another AI service.
-- A contact form with client-side validation and a confirmation state. It does not currently send or store submissions on a server.
+- A contact form with client-side validation that sends messages by email through [Web3Forms](https://web3forms.com), with success and error states.
 
 ## Languages and technologies
 
@@ -75,7 +75,7 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 - `Navbar.tsx` — site navigation and theme toggle.
 - `Hero.tsx` — animated opening section and portrait.
 - `About.tsx`, `Skills.tsx`, `Services.tsx`, `Projects.tsx`, `Experience.tsx`, and `Education.tsx` — portfolio content sections.
-- `Contact.tsx` — validated contact form UI.
+- `Contact.tsx` — validated contact form that submits to Web3Forms.
 - `FloatingDock.tsx` — floating social links.
 - `KishuChat.tsx` — local FAQ chat widget.
 - `CursorFollower.tsx` — soft, trailing brand-color cursor glow for fine-pointer devices.
@@ -109,6 +109,8 @@ npm run preview # Preview the production build locally
 ## Environment variables and integrations
 
 The current frontend does not require `GEMINI_API_KEY` or `APP_URL` to run. `.env.example` and some dependencies are part of the AI Studio scaffold, but the current source code does not make Gemini API calls or run an Express backend. The chat responses are stored in `src/data/portfolioData.ts`.
+
+The contact form needs `VITE_WEB3FORMS_ACCESS_KEY`. Create a free access key at [web3forms.com](https://web3forms.com) with the email address that should receive messages, put it in `.env.local` for local development, and add it to the Vercel project's environment variables for deployments. Without it, the form shows an error that points visitors to the email link.
 
 ## Build output
 
