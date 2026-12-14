@@ -11,7 +11,7 @@ A responsive single-page portfolio built with React, TypeScript, and Vite. It sh
 - Motion and GSAP ScrollTrigger entrance/stagger animations that respect the user's reduced-motion preference.
 - Lenis smooth scrolling for wheel input and in-page anchor links, disabled for reduced-motion preferences.
 - A soft `#5E071C` and violet cursor glow with a smooth trailing effect; the native cursor remains visible, and the glow is disabled for touch and reduced-motion preferences.
-- A Kishu AI chat widget that answers using local FAQ data and simple keyword matching. It does not currently call Gemini or another AI service.
+- A Janindu AI chat widget that answers using local FAQ data and simple keyword matching. It does not currently call Gemini or another AI service.
 - A contact form with client-side validation that sends messages by email through [Web3Forms](https://web3forms.com), with success and error states.
 
 ## Languages and technologies
