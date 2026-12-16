@@ -18,11 +18,11 @@ import { SOCIAL_LINKS } from './data/portfolioData';
 
 export default function App() {
   const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
+    if (typeof window === 'undefined') return true;
     try {
-      return localStorage.getItem('theme') === 'dark';
+      return localStorage.getItem('theme-choice') !== 'light';
     } catch {
-      return false;
+      return true;
     }
   });
 
@@ -30,12 +30,18 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
+  }, [isDark]);
+
+  // Saved only on a click, so the default is never mistaken for a visitor's choice
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
     try {
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      localStorage.setItem('theme-choice', next ? 'dark' : 'light');
     } catch {
       // Ignore storage write failures in restricted environments
     }
-  }, [isDark]);
+  };
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -128,7 +134,7 @@ export default function App() {
 
         <Navbar
           isDark={isDark}
-          onToggleTheme={() => setIsDark((prev) => !prev)}
+          onToggleTheme={toggleTheme}
           christmasOn={christmas.enabled}
           onToggleChristmas={christmas.available ? christmas.toggle : undefined}
         />

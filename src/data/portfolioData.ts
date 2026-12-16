@@ -254,15 +254,21 @@ export const PROJECTS: ProjectItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    role: 'Software Developer',
+    role: 'Associate Software Engineer',
     company: 'KWINGS MEDIA',
     years: 'OCT 2026 - PRESENT',
     desc: 'Full-Stack & Software Development: Developing modern software solutions, business applications, and system integrations. Working across frontend, backend, database management, and desktop application development to deliver reliable and scalable business solutions.',
   },
   {
+    role: 'Intern',
+    company: 'KWINGS MEDIA',
+    years: 'MAY 2026 - OCT 2026',
+    desc: 'Software Development Internship: Supported the development of web applications and business solutions, gaining hands-on experience across frontend, backend, and database work.',
+  },
+  {
     role: 'Freelance Full-Stack Developer',
     company: 'Self-Employed',
-    years: '2025 - AUG 2026',
+    years: '2025 - APR 2026',
     desc: 'Independent Software Development: Designed and developed custom web applications and business solutions for clients. Focused on responsive interfaces, backend development, database integration, and delivering practical solutions based on client requirements.',
   },
 ];
@@ -287,7 +293,7 @@ export const EDUCATION: EducationItem[] = [
 
 export const JANINDU_FAQ: Record<string, string> = {
   janindu:
-    'Janindu Sahan is a Computer Science undergraduate at the University of Bedfordshire and Software Developer at KWINGS MEDIA. He specializes in full-stack software development, business applications, and system integrations.',
+    'Janindu Sahan is a Computer Science undergraduate at the University of Bedfordshire and Associate Software Engineer at KWINGS MEDIA. He specializes in full-stack software development, business applications, and system integrations.',
   assistance:
     'Janindu can assist you with:\n• AI & Machine Learning Integration (LLMs, Computer Vision)\n• Full-Stack Web Development (React, Node.js, Spring Boot)\n• Mobile App Development (React Native, Android Java)\n• UI/UX Design & System Architecture',
   skills:
@@ -295,7 +301,7 @@ export const JANINDU_FAQ: Record<string, string> = {
   education:
     'Pursuing a BSc (Hons) Computer Science top-up programme at the University of Bedfordshire, expected in 2028. Previously completed a Pearson BTEC Level 5 HND in Computing (Software Engineering) at ESOFT Metro Campus and a Certificate in English at NIBM.',
   experience:
-    'Working as a Software Developer at KWINGS MEDIA (August 2026–Present), following freelance full-stack development from 2025 to August 2026.',
+    'Working as an Associate Software Engineer at KWINGS MEDIA (October 2026–Present), after an internship there (May–October 2026) and freelance full-stack development from 2025 to April 2026.',
   contact:
     'You can reach Janindu directly via the contact form below, on LinkedIn (janindu-sahan-9518b436a), GitHub (@Janindu-Sahan), or WhatsApp (+94 71 717 0356).',
   default:
